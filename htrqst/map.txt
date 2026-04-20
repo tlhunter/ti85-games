@@ -1,0 +1,74 @@
+Hunters Quest Programmers Map
+
+Variables:
+HPA	Minimum HP
+HPB	Maximum HP
+MPA	Minimum MP
+MPB	Maximum MP
+STR	Strength
+WIS	Wisdom
+POT	Potions
+HPT	HiPotions
+ETH	Ethers
+ELX	Elixers
+LVL	Level
+GIL	Gil, Money
+TMP	Temporary value
+MODE	SHOP variable for location
+
+Programs/Labels:
+FIGHT	Fighting
+ST	Beginning: Display and Menu
+AT	Attack Opponent
+CD	See if enemy is dead
+EA	Enemy counterattack
+MA	Magic use
+M1	Use Cure
+M2	Use Burn
+M3	Use Flare
+M4	Use Demi
+M0	Error for inadequate MP
+MU	Steal item from enemy
+RU	Attempt to exit battle
+IT	Change MODE and goto ITEM
+WN	Win battle and upgrade
+W1	Increase HPB
+W2	Increase MPB
+W3	Increase STR
+W4	Increase WIS
+
+HTRQST	Main
+GC	Create Character
+ST	Declare Cariables
+MS	Display, Stat check, Menu
+IT	Change MODE and goto ITEM
+F	Goto FIGHT, check status
+SH	Goto SHOP
+EX	Exit
+CP	Set LVL to 100 and FIGHT
+
+ITEM	Item use
+A	Nothing
+B	Display and Menu
+C	Use Potion
+D	Use HiPotion
+E	Use Ether
+F	Use Elixer
+H	Error for no items
+I	Check stats
+EX	Return
+
+SHOP	Item/Status exchange
+MS	Display and Menu
+MB	Menu for buying
+MC	Menu for selling
+B1	Buy Potion
+B2	Buy HiPotion
+B3	Buy Ether
+B4	Buy Elixer
+S1	Sell Potion
+B2	Sell HiPotion
+B3	Sell Ether
+B4	Sell Elixer
+G0	Error not enough
+EX	Return

@@ -1,0 +1,85 @@
+ClLCD
+Disp "    Hunters Quest"
+Disp "Continue"
+Disp "Generate New"
+Disp "Use Default"
+Disp ""
+Disp "Quit Game"
+Menu(1,"CONT",MS,2,"GEN",GC,3,"DEFLT",ST,5,"QUIT",EX)
+Lbl GC
+Prompt HP,MP,STR,WIS,POT,HPT,ETH,ELX
+HP store HPA:HP store HPB
+MP store MPA:MP store MPB
+TMP=HP+MP*2+STR*10+WIS*10+POT*5+HPT*10+ETH*5+ELX*10
+If TMP>200
+Then "Does not work"
+Disp "Using Default"
+Pause
+Goto ST
+Else
+Goto MS
+End
+Lbl ST
+HPA=150
+HPB=150
+MPA=20
+MPB=20
+STR=2
+WIS=2
+POT=2
+HPT=1
+ETH=1
+ELX=0
+LVL=0
+GIL=20
+Lbl MS
+If HPA>HPB:HPB store HPA
+If MPA>MPB:MPB store MPA
+ClLCD
+Disp "    Hunters Quest    "
+Disp "     Main Screen     "
+Disp "Health=   /"
+Disp "Magic=   /"
+Disp "Strength="
+Disp "Wisdom="
+Disp "Level=      Gil="
+Outpt(3,8,HPA)
+Outpt(3,12,HPB)
+Outpt(4,7,MPA)
+Outpt(4,11,MPB)
+Outpt(5,10,STR)
+Outpt(6,8,WIS)
+Outpt(7,7,LVL)
+Outpt(7,17,GIL)
+Menu(1,"ITEMS",IT,2,"FIGHT",F,3,"SHOP",SH4,"CHAMP",CP,5,"QUIT",EX)
+Lbl IT
+MODE=0
+ITEM
+Goto MS
+Lbl F
+FIGHT
+If HPA<=0:Goto EX
+Goto MS
+Lbl SH
+SHOP
+Goto MS
+Lbl EX
+ClLCD
+Disp "Thank you for playing","Hunters Quest"
+Stop
+Lbl CP
+ClLCD
+Disp "You have reached"
+Disp "level    and have"
+Disp "almost won the game."
+Outpt(2,7,LVL)
+Disp "Press ENTER to fight"
+Disp "the champion."
+Pause
+LVL=100
+ELX+2 store ELX
+FIGHT
+If HPA>0 and EHP<=0:Disp "You have won the game"
+If HPA<=0:Disp "You were so close..."
+LVL=0
+Stop

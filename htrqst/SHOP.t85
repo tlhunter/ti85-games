@@ -1,0 +1,65 @@
+Lbl MS ClLCD
+Disp "Shop       Cash="
+Disp "Your Inventory"
+Disp "Potions     HiPotions"
+Disp ""
+Disp "Ethers        Elixers"
+Disp ""
+Outpt(1,17,GIL)
+Outpt(4,5,POT)
+Outpt(4,17,HPT)
+Outpt(6,5,ETH)
+Outpt(6,17,ELX)
+Menu(1,"BUY",MB,2,"Sell",MC,5,"GAME",EX)
+Lbl MB
+Disp " 10g 50g 20g 100g Buy"
+Menu(1,"POTIN",B1,2,"HIPOT",B2,3,"ETHER",B3,4,"ELIXR",B4,5,"BACK",MS)
+Lbl MC
+Disp "  5g 25g 10g 50g Sell"
+Menu(1,"POTIN",S1,2,"HIPOT",S2,3,"ETHER",S3,4,"ELIXR",S4,5,"BACK",MS)
+Lbl B1
+If GIL<10:Goto G0
+POT+1 store POT
+Gil-10 atore GIL
+Goto MS
+Lbl B2
+If GIL<50:Goto G0
+HPT+1 store HPT
+GIL-50 store GIL
+Goto MS
+Lbl B3
+If GIL<20:Goto G0
+ETH+1 store ETH
+GIL-20 store GIL
+Goto MS
+Lbl B4
+If GIL<100:Goto G0
+ELX+1 store ELX
+GIL-100 store GIL
+Goto MS
+Lbl S1
+If POT<1:Goto G0
+POT-1 store POT
+GIL+5 store GIL
+Goto MS
+Lbl S2
+If HPT<1:Goto G0
+HPT-1 store HPT
+GIL+25 store GIL
+Goto MS
+Lbl S3
+If ETH<1:Goto G0
+ETH-1 store ETH
+GIL+10 store GIL
+Goto MS
+Lbl S4
+If ELX<1:Goto G0
+ELX-1 store ELX
+GIL+50 store GIL
+Goto MS
+Lbl G0
+Disp "You don't have enough"
+Pause
+Goto MS
+Lbl EX
+Return

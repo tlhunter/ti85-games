@@ -1,0 +1,140 @@
+EHP=round(rand*10*LVL,0)+50
+Lbl ST
+ClLCD
+Disp "Your HP      Enemy HP"
+Disp "   /"
+Disp "Your MP"
+Disp "   /"
+Outpt(2,1,HPA)
+Outpt(2,5,HPB)
+Outpt(2,15,EHP)
+Outpt(4,1,MPA)
+Outpt(4,5,MPB)
+If HPA>HPB:HPB store HPA
+Menu(1,"ATACK",AT,2,"MAGIC",MA,3,"STEAL",MU,4,"RUN",RU,5,"ITEMS",IT)
+Lbl AT
+EHP-(STR+5+round(rand*(STR+5),0)) store EHP
+Goto CD
+Lbl CD
+If EHP<=0:Goto WN
+Goto EA
+Lbl EA
+HPA-(LVL/2+10+round(rand*(LVL/2+10),0)) store HPA
+round (HPA,0) store HPA
+If HPA<=0:Goto LS
+Goto ST
+Lbl MA
+Menu(1,"CURE",M1,2,"BURN",M2,3,"FLARE",M3,4,"DEMI",M4,5,"BACK",ST)
+Lbl M1
+If MPA<5:Goto M0
+HPA+(WIS*15) store HPA
+MPA-5 store MPA
+Goto CD
+Lbl M2
+If MPA<7:Goto M0
+EHP-(WIS*5) store EHP
+MPA-7 store MPA
+Goto CD
+Lbl M3
+If MPA<10:Goto M0
+EHP-(WIS*6) store EHP
+MPA-10 store MPA
+Goto CD
+Lbl M4
+If MPA<25:Goto M0
+EHP-(EHP/4) store EHP
+round(EHP,0) store EHP
+MPA-25 store MPA
+Goto CD
+Lbl M0
+Outpt(6,1,"Not Enough MP")
+Goto MA
+Lbl MU
+rand*100 store TMP
+If TMP>=95
+Then
+ELX=1 store ELX
+Outpt(6,1,"Stole an Elixer")
+Pause
+End
+If TMP<95 and TMP>=90
+Then
+ETH+1 store ETH
+Outpt(6,1,"Stole an Ether")
+Pause
+End
+If TMP<90 and TMP>=80
+Then
+HPT+1 store HPT
+Outpt(6,1,"Stole a HiPotion")
+Pause
+End
+If TMP<80 and TMP>=50
+Then
+POT+1 store POT
+Outpt(6,1,"Stole a Potion")
+Pause
+End
+If TMP<50 and TMP>10
+Then
+Outpt(6,1,"Could not steal")
+Pause
+End
+If TMP<=10
+Then
+round(TMP,0) store TMP
+Outpt(6,1,"You stole    Gil")
+Outpt(6,10,TMP)
+Pause
+GIL+TMP store GIL
+End
+Goto EA
+Lbl RU
+If rand*5<4
+Then
+Outpt(6,1,"Cannot Run... (ENTER)"
+Pause
+Goto EA
+End
+Return
+Lbl IT
+MODE=1
+ITEM
+Goto EA
+Lbl WN
+ClLCD
+Disp "Level up    to"
+Outpt(1,10,LVL)
+LVL+1 store LVL
+Outpt(1,16,LVL)
+Disp "What kind of upgrade"
+Disp "Health,Magic"
+Disp "Strength,Wisdom"
+round(rand*50,0 store TMP
+Disp"(You found    Gil)"
+Outpt(5,12,TMP)
+GIL+TMP store GIL
+Menu(1,"HP",W1,2,"MP",W2,3,"STR",W3,4,"WIS",W4)
+Lbl W1
+HPB+round(rand+20,0) store HPB
+If HPB>999:999 store HPB
+Return
+Lbl W2
+MPB+round(rand*10,0) store MPB
+If MPB>999:999 store MPB
+Return
+Lbl W3
+STR+1 store STR
+Return
+Lbl W4
+WIS+1 store WIS
+Return
+Lbl LS
+Disp "You are dead  (ENTER)"
+Pause
+HPB=0
+MPB=0
+STR=0
+WIS=0
+LVL=0
+Return

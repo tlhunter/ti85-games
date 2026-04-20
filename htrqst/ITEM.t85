@@ -1,0 +1,51 @@
+Lbl A
+CLLCD
+
+Lbl B
+ClLCD
+Disp "Your HP       Your MP","   /             /"
+Disp "Potions     HiPotions",""
+Disp "Ethers        Elixers",""
+Outpt(2,1,HPA)
+Outpt(2,5,HPB)
+Outpt(2,15,MPA)
+Outpt(2,19,MPB)
+Outpt(4,1,POT)
+Outpt(4,18,HPT)
+Outpt(6,1,ETH)
+Outpt(6,18,ELX)
+Disp "Select an item to use"
+Menu(1,"POTIN",C,2,"HIPOT",D,3,"ETHER",E,4,"ELIXR",F,5,"BACK",EX)
+Lbl C
+If POT<=0:Goto H
+POT-1 store POT
+HPA+100 store HPA
+Goto I
+Lbl D
+If HPT<=0:Goto H
+HPT-1 store HPT
+HPA+500 store HPA
+Goto I
+Lbl E
+If EHT<=0:Goto H
+ETH-1 store ETH
+MPA+50 store MPA
+Goto I
+Lbl F
+If ELX<=0:Goto H
+ELX-1 store ELX
+MPB store MPA
+HPB store HPA
+Goto I
+Lbl H
+Outpt(7,1,"ALL OUT      (ENTER)")
+Pause
+Goto B
+Lbl I
+If HPA>HPB:HPB store HPB
+If MPA>MPB:MPB store MPA
+If MODE==0:Goto B
+Return
+Lbl EX
+ClLCD
+Return
